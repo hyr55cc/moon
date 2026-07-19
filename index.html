@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon | قمر — التقويم الهجري</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' font-size='80'%3E%E2%98%BE%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1c3d;
+    --navy-2:#16274d;
+    --navy-3:#1f3563;
+    --gold:#c9a961;
+    --gold-light:#e6d6a8;
+    --gold-dark:#a8853f;
+    --cream:#faf6ec;
+    --cream-2:#f2ead6;
+    --ink:#1c1a17;
+    --muted:#746b5c;
+    --maroon:#7a2431;
+    --green:#3f6a4f;
+    --danger:#a3352f;
+    --slate:#5b6b7a;
+    --radius:12px;
+    --shadow:0 12px 32px rgba(15,28,61,.14);
+    --shadow-sm:0 4px 14px rgba(15,28,61,.10);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Cairo',sans-serif;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(201,169,97,.08), transparent 40%),
+      radial-gradient(circle at 0% 100%, rgba(15,28,61,.06), transparent 40%),
+      var(--cream);
+    color:var(--ink);
+    direction:rtl;
+    min-height:100vh;
+  }
+  .amiri{font-family:'Amiri',serif;}
+  a{color:inherit;}
+  button{font-family:'Cairo',sans-serif;cursor:pointer;}
+  ::-webkit-scrollbar{width:8px;height:8px;}
+  ::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+
+  /* ===== Header ===== */
+  .app-header{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,var(--navy-3) 100%);
+    border-bottom:3px solid var(--gold);
+    padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+    box-shadow:var(--shadow);
+    position:sticky;top:0;z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .moon-icon{
+    width:44px;height:44px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold) 60%, var(--gold-dark) 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;color:var(--navy);box-shadow:0 0 0 3px rgba(201,169,97,.25);
+  }
+  .brand-text h1{margin:0;font-size:24px;color:var(--gold-light);font-family:'Amiri',serif;font-weight:700;letter-spacing:.5px;}
+  .brand-text p{margin:0;font-size:10.5px;color:#c8d2e6;letter-spacing:4px;text-transform:uppercase;opacity:.75;}
+  .header-actions{display:flex;align-items:center;gap:10px;}
+  .btn{
+    border:1px solid transparent;border-radius:8px;padding:9px 16px;font-size:13.5px;font-weight:600;
+    transition:.15s ease;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy);}
+  .btn-gold:hover{background:var(--gold-light);}
+  .btn-ghost-dark{background:rgba(255,255,255,.06);color:var(--gold-light);border-color:rgba(201,169,97,.35);}
+  .btn-ghost-dark:hover{background:rgba(255,255,255,.12);}
+  .btn-outline{background:transparent;border-color:var(--gold-dark);color:var(--navy);}
+  .btn-outline:hover{background:var(--cream-2);}
+  .btn-danger{background:var(--danger);color:#fff;}
+  .btn-danger:hover{background:#8c2a25;}
+  .btn-flat{background:transparent;color:var(--muted);}
+  .btn-flat:hover{color:var(--ink);}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  /* ===== Layout ===== */
+  .app-shell{
+    max-width:1440px;margin:0 auto;padding:26px 28px 60px;
+    display:grid;grid-template-columns:340px 1fr;gap:24px;
+    align-items:start;
+  }
+  @media (max-width:980px){
+    .app-shell{grid-template-columns:1fr;}
+  }
+  .card{
+    background:#fffdf8;border:1px solid var(--cream-2);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);padding:20px;
+  }
+  .card + .card{margin-top:20px;}
+  .card-title{
+    font-size:14px;font-weight:700;color:var(--navy);margin:0 0 14px;
+    display:flex;align-items:center;gap:8px;letter-spacing:.3px;
+    border-bottom:2px solid var(--cream-2);padding-bottom:10px;
+  }
+  .card-title .bar{width:4px;height:16px;background:var(--gold);border-radius:2px;display:inline-block;}
+
+  /* ===== Today card ===== */
+  .today-hijri{font-family:'Amiri',serif;font-size:30px;font-weight:700;color:var(--navy);line-height:1.2;}
+  .today-hijri .hy{color:var(--gold-dark);}
+  .today-greg{font-size:14px;color:var(--muted);margin-top:6px;}
+  .today-weekday{
+    display:inline-block;margin-top:10px;background:var(--navy);color:var(--gold-light);
+    font-size:12px;padding:4px 12px;border-radius:20px;letter-spacing:.5px;
+  }
+  .today-sub{font-size:11px;color:var(--gold-dark);letter-spacing:1px;margin-top:12px;text-transform:uppercase;}
+
+  /* ===== Converter ===== */
+  .conv-block{margin-bottom:16px;}
+  .conv-label{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;}
+  .field-row{display:flex;gap:8px;}
+  input[type=date], input[type=time], input[type=number], select, textarea, input[type=text]{
+    font-family:'Cairo',sans-serif;border:1.5px solid #e4dcc8;border-radius:8px;padding:9px 10px;
+    font-size:13.5px;background:#fff;color:var(--ink);width:100%;
+  }
+  input:focus, select:focus, textarea:focus{outline:none;border-color:var(--gold-dark);}
+  .conv-result{
+    margin-top:10px;background:var(--cream-2);border-radius:8px;padding:10px 12px;
+    font-size:14px;color:var(--navy);font-weight:700;border-right:4px solid var(--gold);
+  }
+  .conv-result small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px;}
+  .hijri-select-row{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:6px;}
+
+  /* ===== Upcoming list ===== */
+  .upcoming-list{max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;}
+  .upcoming-empty{color:var(--muted);font-size:13px;text-align:center;padding:20px 6px;}
+  .up-item{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:#fff;border:1px solid var(--cream-2);border-right:4px solid var(--gold);
+    border-radius:8px;padding:9px 12px;cursor:pointer;transition:.12s;
+  }
+  .up-item:hover{background:var(--cream-2);}
+  .up-item.cat-work{border-right-color:var(--navy-3);}
+  .up-item.cat-family{border-right-color:var(--maroon);}
+  .up-item.cat-important{border-right-color:var(--danger);}
+  .up-item.cat-import{border-right-color:var(--slate);}
+  .up-main .up-title{font-size:13.5px;font-weight:700;color:var(--ink);}
+  .up-main .up-date{font-size:11.5px;color:var(--muted);margin-top:2px;}
+  .badge{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:14px;white-space:nowrap;}
+  .badge.today{background:var(--danger);color:#fff;}
+  .badge.soon{background:var(--gold);color:var(--navy);}
+  .badge.future{background:var(--cream-2);color:var(--navy);}
+  .badge.past{background:#e9e5db;color:var(--muted);}
+
+  /* ===== Toolbar ===== */
+  .toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;
+  }
+  .nav-group{display:flex;align-items:center;gap:10px;}
+  .nav-btn{
+    width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--cream-2);
+    display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--navy);font-weight:700;
+  }
+  .nav-btn:hover{background:var(--gold-light);border-color:var(--gold);}
+  .month-label{min-width:190px;text-align:center;}
+  .month-label .main{font-family:'Amiri',serif;font-size:21px;font-weight:700;color:var(--navy);}
+  .month-label .sub{font-size:11px;color:var(--muted);margin-top:1px;}
+  .seg{display:flex;background:var(--cream-2);border-radius:8px;padding:3px;}
+  .seg button{border:none;background:transparent;padding:7px 16px;font-size:12.5px;font-weight:700;border-radius:6px;color:var(--muted);}
+  .seg button.active{background:var(--navy);color:var(--gold-light);}
+  .toolbar-right{display:flex;align-items:center;gap:10px;}
+  .hint{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;margin:0 2px 12px;}
+  .hint .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;}
+
+  /* ===== Calendar grid ===== */
+  .calendar-wrap{
+    background:#fffdf8;border:1px solid var(--cream-2);border-top:4px solid var(--gold);
+    border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .15s;
+  }
+  .calendar-wrap.drag-active{box-shadow:0 0 0 3px var(--gold), var(--shadow);}
+  .weekday-row{display:grid;grid-template-columns:repeat(7,1fr);background:var(--navy);}
+  .weekday-row div{color:var(--gold-light);text-align:center;font-size:12px;font-weight:700;padding:11px 4px;letter-spacing:.5px;}
+  .days-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+  .day-cell{
+    min-height:112px;border-right:1px solid var(--cream-2);border-bottom:1px solid var(--cream-2);
+    padding:8px;position:relative;background:#fffdf8;transition:background .12s;
+  }
+  .day-cell:nth-child(7n){border-right:none;}
+  .day-cell:hover{background:#fbf6ea;cursor:pointer;}
+  .day-cell.other-month{background:#f6f2e6;opacity:.55;}
+  .day-cell.is-today{background:linear-gradient(180deg,#fff8e6,#fdf3d9);}
+  .day-cell.is-today .primary-num{color:var(--danger);}
+  .day-cell.drop-hover{outline:2px dashed var(--gold-dark);outline-offset:-2px;background:#fdf6e3;}
+  .cell-top{display:flex;align-items:flex-start;justify-content:space-between;}
+  .primary-num{font-size:19px;font-weight:800;color:var(--navy);font-family:'Amiri',serif;}
+  .secondary-badge{font-size:9.5px;background:var(--cream-2);color:var(--muted);padding:2px 6px;border-radius:10px;font-weight:600;white-space:nowrap;}
+  .cell-events{margin-top:6px;display:flex;flex-direction:column;gap:3px;}
+  .event-chip{
+    font-size:10.5px;padding:3px 6px;border-radius:5px;background:var(--gold-light);color:var(--navy);
+    border-right:3px solid var(--gold-dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;
+    cursor:grab;
+  }
+  .event-chip.cat-work{background:#e3e8f2;border-right-color:var(--navy-3);color:var(--navy-2);}
+  .event-chip.cat-family{background:#f3dfe1;border-right-color:var(--maroon);color:var(--maroon);}
+  .event-chip.cat-important{background:#f6dede;border-right-color:var(--danger);color:var(--danger);}
+  .event-chip.cat-import{background:#e6ebee;border-right-color:var(--slate);color:var(--slate);border-style:dashed;}
+  .event-chip:active{cursor:grabbing;}
+  .more-chip{font-size:10px;color:var(--gold-dark);font-weight:700;padding:2px 6px;}
+
+  /* ===== Modal ===== */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(15,20,35,.55);display:none;align-items:center;justify-content:center;
+    z-index:200;padding:20px;backdrop-filter:blur(2px);
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:#fffdf8;border-radius:14px;width:100%;max-width:460px;max-height:88vh;overflow-y:auto;
+    box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:5px solid var(--gold);
+  }
+  .modal-head{
+    padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--cream-2);
+  }
+  .modal-head h3{margin:0;font-family:'Amiri',serif;font-size:19px;color:var(--navy);}
+  .modal-close{background:none;border:none;font-size:20px;color:var(--muted);line-height:1;}
+  .modal-body{padding:20px 22px;}
+  .form-group{margin-bottom:14px;}
+  .form-label{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+  .form-row{display:flex;gap:10px;}
+  .form-row .form-group{flex:1;}
+  .checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:4px;}
+  .modal-foot{padding:16px 22px;border-top:1px solid var(--cream-2);display:flex;justify-content:space-between;gap:8px;}
+  .modal-foot .left{display:flex;gap:8px;}
+  .day-list{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;}
+  .day-list-item{
+    display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--cream-2);
+    border-radius:8px;padding:10px 12px;
+  }
+  .day-list-item .dli-title{font-weight:700;font-size:13.5px;}
+  .day-list-item .dli-time{font-size:11.5px;color:var(--muted);}
+  .icon-btn{background:none;border:none;color:var(--muted);font-size:15px;padding:4px 6px;}
+  .icon-btn:hover{color:var(--navy);}
+
+  /* ===== Toasts ===== */
+  .toast-stack{position:fixed;bottom:22px;left:22px;z-index:400;display:flex;flex-direction:column;gap:10px;}
+  .toast{
+    background:var(--navy);color:var(--gold-light);padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);
+    font-size:13px;max-width:320px;border-right:4px solid var(--gold);animation:toastIn .25s ease;
+  }
+  .toast b{color:#fff;display:block;font-size:13.5px;margin-bottom:2px;}
+  @keyframes toastIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  footer.app-footer{text-align:center;color:var(--muted);font-size:11.5px;padding:20px;opacity:.7;}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="moon-icon">☾</div>
+    <div class="brand-text">
+      <h1>قمر <span style="font-size:14px;color:#c8d2e6;">Moon</span></h1>
+      <p>Hijri &amp; Gregorian Calendar</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost-dark" id="notifBtn">🔔 تفعيل التنبيهات</button>
+    <button class="btn btn-gold" id="addEventBtn">+ إضافة موعد</button>
+  </div>
+</header>
+
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="card" id="todayCard">
+      <div class="card-title"><span class="bar"></span> اليوم</div>
+      <div class="today-hijri" id="todayHijri">—</div>
+      <div class="today-greg" id="todayGreg">—</div>
+      <span class="today-weekday" id="todayWeekday">—</span>
+      <div class="today-sub">تقويم أم القرى الرسمي</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="bar"></span> محول التاريخ</div>
+      <div class="conv-block">
+        <div class="conv-label">من ميلادي إلى هجري</div>
+        <input type="date" id="convGreg">
+        <div class="conv-result" id="convGregResult">اختر تاريخاً ميلادياً</div>
+      </div>
+      <div class="conv-block" style="margin-bottom:0;">
+        <div class="conv-label">من هجري إلى ميلادي</div>
+        <div class="hijri-select-row">
+          <input type="number" id="convHijriDay" placeholder="اليوم" min="1" max="30">
+          <select id="convHijriMonth"></select>
+          <input type="number" id="convHijriYear" placeholder="السنة" min="1356" max="1500">
+        </div>
+        <div class="conv-result" id="convHijriResult">أدخل تاريخاً هجرياً</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="bar"></span> المواعيد القادمة</div>
+      <div class="upcoming-list" id="upcomingList"></div>
+    </div>
+  </div>
+
+  <!-- MAIN CALENDAR -->
+  <div class="main-col">
+    <div class="toolbar">
+      <div class="nav-group">
+        <button class="nav-btn" id="prevBtn">›</button>
+        <div class="month-label">
+          <div class="main" id="monthMain">—</div>
+          <div class="sub" id="monthSub">—</div>
+        </div>
+        <button class="nav-btn" id="nextBtn">‹</button>
+      </div>
+      <div class="toolbar-right">
+        <div class="seg" id="viewSeg">
+          <button data-mode="hijri">هجري</button>
+          <button data-mode="gregorian">ميلادي</button>
+        </div>
+        <button class="btn btn-outline" id="todayBtn">اليوم</button>
+      </div>
+    </div>
+    <div class="hint"><span class="dot"></span> اسحب أي موعد لتغيير يومه — أو اسحب ملف ‎.ics‎ من جهازك وأفلته هنا لاستيراد المواعيد تلقائياً</div>
+
+    <div class="calendar-wrap" id="calendarWrap">
+      <div class="weekday-row" id="weekdayRow"></div>
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="app-footer">Moon · قمر — تقويم هجري (أم القرى) وميلادي، يعمل بالكامل داخل متصفحك وتُحفظ بياناتك محلياً على جهازك.</footer>
+
+<!-- EVENT MODAL -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="eventModalTitle">إضافة موعد</h3>
+      <button class="modal-close" data-close="eventModal">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="evId">
+      <div class="form-group">
+        <label class="form-label">عنوان الموعد</label>
+        <input type="text" id="evTitle" placeholder="مثال: اجتماع العمل">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">التاريخ الميلادي</label>
+        <input type="date" id="evGreg">
+      </div>
+      <div class="form-group">
+        <label class="form-label">التاريخ الهجري</label>
+        <div class="hijri-select-row">
+          <input type="number" id="evHijriDay" min="1" max="30">
+          <select id="evHijriMonth"></select>
+          <input type="number" id="evHijriYear" min="1356" max="1500">
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="evAllDay">
+        <label for="evAllDay">طوال اليوم (بدون وقت محدد)</label>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">الوقت</label>
+          <input type="time" id="evTime">
+        </div>
+        <div class="form-group">
+          <label class="form-label">التصنيف</label>
+          <select id="evCategory">
+            <option value="general">عام</option>
+            <option value="work">عمل</option>
+            <option value="family">عائلة</option>
+            <option value="important">مهم جداً</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">تذكير</label>
+        <select id="evReminder">
+          <option value="none">بدون تذكير</option>
+          <option value="0">عند الموعد</option>
+          <option value="10">قبل 10 دقائق</option>
+          <option value="30">قبل 30 دقيقة</option>
+          <option value="60">قبل ساعة</option>
+          <option value="1440">قبل يوم</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ملاحظات</label>
+        <textarea id="evNotes" rows="3" placeholder="تفاصيل إضافية..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="left">
+        <button class="btn btn-danger" id="evDeleteBtn" style="display:none;">حذف</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-flat" data-close="eventModal">إلغاء</button>
+        <button class="btn btn-gold" id="evSaveBtn">حفظ الموعد</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY MODAL -->
+<div class="modal-overlay" id="dayModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="dayModalTitle">مواعيد اليوم</h3>
+      <button class="modal-close" data-close="dayModal">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="day-list" id="dayList"></div>
+    </div>
+    <div class="modal-foot" style="justify-content:flex-end;">
+      <button class="btn btn-gold" id="dayAddBtn">+ إضافة موعد لهذا اليوم</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script>
+/* =========================================================
+   UMM AL-QURA HIJRI <-> GREGORIAN CONVERSION ENGINE
+   (Data & algorithm adapted from the widely-used Umm al-Qura
+   tabular dataset, valid for Hijri years 1356–1500 AH)
+   ========================================================= */
+const MONTH_LENGTHS = [
+29,29,30,29,30,29,30,30,29,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+30,30,29,30,29,29,30,29,29,30,30,29,
+30,30,30,29,30,29,29,30,29,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+30,29,30,29,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+30,29,30,29,30,29,30,28,30,30,30,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+30,29,30,29,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+30,29,30,29,30,29,30,30,29,30,30,29,
+30,29,30,29,30,29,30,29,30,29,30,29,
+30,29,30,29,29,30,29,30,29,30,30,30,
+29,30,29,30,29,30,29,29,30,29,30,30,
+29,30,29,30,29,30,29,30,29,30,29,30,
+30,29,30,29,30,29,30,30,29,29,30,30,
+30,29,30,29,30,29,30,29,29,30,30,29,
+29,30,29,29,30,30,30,29,30,29,30,29,
+30,29,29,30,29,30,29,30,30,29,30,30,
+30,29,30,29,30,29,30,29,30,29,30,29,
+29,30,29,30,29,30,29,30,29,30,29,30,
+30,29,30,29,30,29,30,29,30,29,30,29,
+30,29,30,30,29,30,29,29,30,29,30,29,
+30,29,30,30,29,30,30,29,29,30,29,30,
+29,30,29,30,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,29,
+30,29,30,30,29,29,30,29,30,30,30,29,
+30,30,29,29,30,29,30,29,30,29,30,30,
+29,29,30,29,30,29,30,29,30,29,30,30,
+29,30,30,29,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+30,29,30,29,30,29,30,30,29,30,29,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+29,29,30,29,30,29,30,29,30,29,30,30,
+30,29,30,29,29,29,30,29,30,29,30,30,
+30,29,30,29,30,29,30,29,29,30,30,29,
+30,29,30,30,29,30,29,29,30,29,30,29,
+30,29,30,30,30,29,30,29,29,30,29,30,
+29,30,29,30,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,30,29,30,29,30,
+29,30,29,30,29,30,29,30,29,30,30,29,
+30,30,29,30,29,29,30,29,30,29,30,30,
+29,30,29,30,29,30,29,29,30,29,30,29,
+30,30,30,29,30,29,30,29,29,30,29,30,
+29,30,30,30,29,30,29,30,29,29,30,29,
+29,30,30,29,30,30,30,29,30,29,29,30,
+29,29,30,30,29,30,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,30,29,30,
+29,30,29,30,29,30,29,30,29,30,29,30,
+30,29,30,29,30,29,30,29,29,30,29,30,
+30,29,30,30,29,30,29,30,29,29,30,29,
+30,29,30,30,30,29,30,29,30,29,29,30,
+29,30,29,30,30,29,30,30,29,30,29,29,
+30,29,29,30,30,29,30,30,30,29,30,29,
+29,30,29,29,30,30,29,30,30,29,30,30,
+29,29,30,29,29,30,29,30,30,30,29,30,
+29,30,29,30,29,29,30,29,30,30,29,30,
+30,29,30,29,30,29,30,29,29,30,29,30,
+30,29,30,29,30,30,29,30,29,30,29,29,
+30,29,30,29,30,30,30,29,30,29,30,29,
+29,30,29,30,29,30,30,29,30,30,29,30,
+29,30,29,29,30,29,30,30,30,30,29,30,
+29,29,30,29,29,29,30,30,30,30,29,30,
+30,29,29,30,29,29,29,30,30,30,29,30,
+30,29,30,29,30,29,29,30,29,30,29,30,
+30,29,30,30,29,30,29,29,30,29,30,29,
+30,29,30,30,29,30,29,30,30,29,30,29,
+29,30,29,30,29,30,30,29,30,30,29,30,
+29,29,30,29,29,30,30,30,29,30,30,29,
+30,29,29,30,29,29,30,30,30,29,30,30,
+29,30,29,29,30,29,29,30,30,29,30,30,
+29,30,30,29,29,30,29,30,29,30,29,30,
+29,30,30,29,30,29,30,29,30,29,29,30,
+29,30,30,30,29,30,29,30,29,30,29,29,
+30,29,30,30,29,30,30,29,30,29,30,29,
+29,30,29,30,29,30,30,29,30,30,29,29,
+30,29,30,29,30,29,30,29,30,30,29,30,
+29,30,29,30,29,30,29,30,29,30,29,30,
+30,29,30,30,29,29,30,29,30,29,29,30,
+30,29,30,30,30,29,29,30,29,29,30,29,
+30,29,30,30,30,29,30,29,30,29,29,30,
+29,30,29,30,30,30,29,30,29,30,29,29,
+30,29,30,29,30,30,29,30,30,29,30,29,
+29,30,29,30,29,30,29,30,30,29,30,29,
+30,29,30,29,30,29,30,29,30,29,30,30,
+29,30,29,30,30,29,29,30,29,30,29,30,
+29,30,30,30,29,30,29,29,30,29,29,30,
+29,30,30,30,29,30,30,29,29,30,29,29,
+30,29,30,30,30,29,30,29,30,29,30,29,
+29,30,29,30,30,29,30,30,29,30,29,30,
+29,29,30,29,30,29,30,30,29,30,30,29,
+30,29,30,29,29,30,29,30,29,30,30,29,
+30,30,29,30,29,29,30,29,30,29,30,29,
+30,30,30,29,30,29,29,30,29,30,29,30,
+29,30,30,30,29,29,30,29,30,29,30,29,
+29,30,30,30,29,30,29,30,29,30,29,30,
+29,29,30,30,29,30,29,30,30,29,30,29,
+30,29,29,30,29,30,29,30,30,30,29,30,
+29,30,29,29,30,29,29,30,30,29,30,30,
+30,29,30,29,29,30,29,29,30,30,29,30,
+30,30,29,30,29,29,30,29,29,30,30,29,
+30,30,29,30,29,30,29,30,29,29,30,30,
+29,30,29,30,30,29,30,29,30,29,30,29,
+30,29,30,29,30,29,30,29,30,30,29,30,
+29,30,29,29,30,29,30,30,29,30,30,29,
+30,29,30,29,29,30,29,30,29,30,30,30,
+29,30,29,30,29,29,30,29,29,30,30,30,
+30,29,30,29,30,29,29,30,29,30,29,30,
+30,29,30,30,29,30,29,29,30,29,30,29,
+30,29,30,30,29,30,29,30,29,30,29,30,
+29,29,30,30,29,30,30,29,30,30,29,29,
+30,29,29,30,30,29,30,29,30,30,30,29,
+29,30,29,29,30,29,30,30,29,30,30,29,
+30,29,30,29,30,29,29,30,29,30,30,29,
+30,29,30,30,29,30,29,29,30,29,30,29,
+30,30,29,30,30,29,30,29,29,30,29,30,
+29,30,29,30,30,30,29,30,29,29,30,29,
+29,30,29,30,30,30,29,30,30,29,29,30,
+29,29,30,29,30,30,29,30,30,30,29,29,
+30,29,29,30,29,30,30,29,30,30,29,30,
+29,30,29,29,30,29,30,29,30,30,29,30,
+29,30,30,29,29,30,29,30,29,30,29,30,
+29,30,30,29,30,30,29,30,29,29,30,29,
+30,29,30,30,29,30,30,29,30,29,29,30,
+29,29,30,30,29,30,30,30,29,30,29,29,
+30,29,29,30,30,29,30,30,29,30,30,29,
+29,30,29,29,30,30,29,30,29,30,30,30,
+29,29,30,29,30,29,30,29,30,29,30,30,
+29,30,29,30,29,30,29,29,30,29,30,30,
+29,30,30,29,30,29,30,29,29,30,29,30,
+29,30,30,30,29,30,29,30,29,29,30,29,
+30,29,30,30,29,30,30,29,30,29,29,30,
+29,30,29,30,29,30,30,29,30,29,30,30,
+29,29,30,29,30,29,30,29,30,30,29,30,
+30,29,29,30,29,30,29,29,30,30,29,30,
+30,30,29,29,30,29,29,30,29,30,29,30,
+30,30,29,30,29,30,29,29,30,29,30,29,
+30,30,30,29,30,29,30,29,29,30,29,30,
+29,30,30,29,30,30,29,29,30,29,30,29,
+30,29,30,29,30,30,29,30,29,30,29,30,
+29,30,29,30,29,30,29,30,29,30,30,29,
+30,30,29,29,30,29,29,30,29,30,30,30
+];
+let __sum = 28607;
+const UM = [__sum];
+MONTH_LENGTHS.forEach(v => { __sum += v; UM.push(__sum); });
+
+function idiv(a,b){ return Math.trunc(a/b); }
+function imod(a,b){ return a - Math.trunc(a/b)*b; }
+
+function newMoonIndex(hy, hm){
+  const cYears = hy - 1;
+  const totalMonths = (cYears*12) + 1 + (hm-1);
+  return totalMonths - 16260;
+}
+function newMoonIndexByMJDN(mjdn){
+  for(let i=0;i<UM.length;i++){ if(UM[i] > mjdn) return i; }
+  return -1;
+}
+function h2d(hy,hm,hd){
+  const i = newMoonIndex(hy,hm);
+  if(i<1 || i>=UM.length) return null;
+  const mjdn = hd + UM[i-1] - 1;
+  return mjdn + 2400000;
+}
+function d2h(jdn){
+  const mjdn = jdn - 2400000;
+  const i = newMoonIndexByMJDN(mjdn);
+  if(i<1) return null;
+  const totalMonths = i + 16260;
+  const cYears = Math.floor((totalMonths-1)/12);
+  return { hy: cYears+1, hm: totalMonths - 12*cYears, hd: mjdn - UM[i-1] + 1 };
+}
+function g2d(gy,gm,gd){
+  let d = idiv((gy+idiv(gm-8,6)+100100)*1461,4) + idiv(153*imod(gm+9,12)+2,5) + gd - 34840408;
+  d = d - idiv(idiv(gy+100100+idiv(gm-8,6),100)*3,4) + 752;
+  return d;
+}
+function d2g(jdn){
+  let j = 4*jdn + 139361631;
+  j = j + idiv(idiv(4*jdn+183187720,146097)*3,4)*4 - 3908;
+  const i = idiv(imod(j,1461),4)*5 + 308;
+  const gd = idiv(imod(i,153),5)+1;
+  const gm = imod(idiv(i,153),12)+1;
+  const gy = idiv(j,1461) - 100100 + idiv(8-gm,6);
+  return {gy,gm,gd};
+}
+function gregorianToHijri(gy,gm,gd){ return d2h(g2d(gy,gm,gd)); }
+function hijriToGregorian(hy,hm,hd){
+  const j = h2d(hy,hm,hd);
+  return j==null ? null : d2g(j);
+}
+function hijriMonthLength(hy,hm){
+  const i = newMoonIndex(hy,hm);
+  if(i<1 || i>=UM.length) return 30;
+  return UM[i]-UM[i-1];
+}
+
+/* =========================================================
+   CONSTANTS & HELPERS
+   ========================================================= */
+const HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const HIJRI_MONTHS_SHORT = ['محرم','صفر','ربيع١','ربيع٢','جمادى١','جمادى٢','رجب','شعبان','رمضان','شوال','ذوالقعدة','ذوالحجة'];
+const GREG_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const GREG_MONTHS_SHORT = ['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+const WEEKDAYS_SHORT = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+const WEEKDAYS_FULL = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const CATEGORY_LABEL = {general:'عام', work:'عمل', family:'عائلة', important:'مهم جداً', import:'مستورد'};
+
+const pad2 = n => String(n).padStart(2,'0');
+const isoOf = (gy,gm,gd) => `${gy}-${pad2(gm)}-${pad2(gd)}`;
+const uid = () => 'ev_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+
+function daysWord(n){
+  if(n===2) return 'يومين';
+  if(n>=3 && n<=10) return n+' أيام';
+  return n+' يوماً';
+}
+function countdownInfo(dateISO){
+  const [y,m,d] = dateISO.split('-').map(Number);
+  const target = new Date(y, m-1, d); target.setHours(0,0,0,0);
+  const today = new Date(); today.setHours(0,0,0,0);
+  const diff = Math.round((target-today)/86400000);
+  if(diff===0) return {text:'اليوم', cls:'today'};
+  if(diff===1) return {text:'غداً', cls:'soon'};
+  if(diff===-1) return {text:'أمس', cls:'past'};
+  if(diff>1) return {text:'بعد '+daysWord(diff), cls: diff<=3 ? 'soon':'future'};
+  return {text:'منذ '+daysWord(Math.abs(diff)), cls:'past'};
+}
+
+/* =========================================================
+   STATE & PERSISTENCE
+   ========================================================= */
+const STORE_KEY = 'moon_events_v1';
+const VIEW_KEY = 'moon_view_mode';
+let events = [];
+try{ events = JSON.parse(localStorage.getItem(STORE_KEY)) || []; }catch(e){ events = []; }
+function saveEvents(){ localStorage.setItem(STORE_KEY, JSON.stringify(events)); }
+
+const todayNow = new Date();
+const todayG = { gy: todayNow.getFullYear(), gm: todayNow.getMonth()+1, gd: todayNow.getDate() };
+const todayH = gregorianToHijri(todayG.gy, todayG.gm, todayG.gd);
+
+let viewMode = localStorage.getItem(VIEW_KEY) || 'hijri';
+let gregCursor = { gy: todayG.gy, gm: todayG.gm };
+let hijriCursor = { hy: todayH.hy, hm: todayH.hm };
+
+/* =========================================================
+   CALENDAR GRID BUILDING
+   ========================================================= */
+function makeCell(gy,gm,gd,isOther){
+  const h = gregorianToHijri(gy,gm,gd);
+  const dateISO = isoOf(gy,gm,gd);
+  const isToday = dateISO === isoOf(todayG.gy, todayG.gm, todayG.gd);
+  return {gy,gm,gd, hy:h.hy, hm:h.hm, hd:h.hd, isOther, dateISO, isToday};
+}
+function nextDay(gy,gm,gd){
+  const d = new Date(gy, gm-1, gd+1);
+  return { gy:d.getFullYear(), gm:d.getMonth()+1, gd:d.getDate() };
+}
+function prevDayOffset(gy,gm,gd,offset){
+  const d = new Date(gy, gm-1, gd-offset);
+  return { gy:d.getFullYear(), gm:d.getMonth()+1, gd:d.getDate() };
+}
+function buildGregorianGrid(gy,gm){
+  const first = new Date(gy, gm-1, 1);
+  const startWeekday = first.getDay();
+  const daysInMonth = new Date(gy, gm, 0).getDate();
+  const cells = [];
+  for(let i=0;i<startWeekday;i++){
+    const p = prevDayOffset(gy,gm,1,startWeekday-i);
+    cells.push(makeCell(p.gy,p.gm,p.gd,true));
+  }
+  for(let d=1; d<=daysInMonth; d++) cells.push(makeCell(gy,gm,d,false));
+  while(cells.length % 7 !== 0){
+    const last = cells[cells.length-1];
+    const n = nextDay(last.gy,last.gm,last.gd);
+    cells.push(makeCell(n.gy,n.gm,n.gd,true));
+  }
+  return cells;
+}
+function buildHijriGrid(hy,hm){
+  const daysInMonth = hijriMonthLength(hy,hm);
+  const first = hijriToGregorian(hy,hm,1);
+  const firstDate = new Date(first.gy, first.gm-1, first.gd);
+  const startWeekday = firstDate.getDay();
+  const cells = [];
+  for(let i=0;i<startWeekday;i++){
+    const p = prevDayOffset(first.gy,first.gm,first.gd,startWeekday-i);
+    cells.push(makeCell(p.gy,p.gm,p.gd,true));
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    const g = hijriToGregorian(hy,hm,d);
+    cells.push(makeCell(g.gy,g.gm,g.gd,false));
+  }
+  while(cells.length % 7 !== 0){
+    const last = cells[cells.length-1];
+    const n = nextDay(last.gy,last.gm,last.gd);
+    cells.push(makeCell(n.gy,n.gm,n.gd,true));
+  }
+  return cells;
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+function renderWeekdayRow(){
+  const row = document.getElementById('weekdayRow');
+  row.innerHTML = WEEKDAYS_SHORT.map(w=>`<div>${w}</div>`).join('');
+}
+
+function renderTodayCard(){
+  document.getElementById('todayHijri').innerHTML =
+    `${todayH.hd} ${HIJRI_MONTHS[todayH.hm-1]} <span class="hy">${todayH.hy}هـ</span>`;
+  document.getElementById('todayGreg').textContent =
+    `${todayG.gd} ${GREG_MONTHS[todayG.gm-1]} ${todayG.gy}م`;
+  document.getElementById('todayWeekday').textContent = WEEKDAYS_FULL[new Date().getDay()];
+}
+
+function renderMonthLabel(){
+  const mainEl = document.getElementById('monthMain');
+  const subEl = document.getElementById('monthSub');
+  if(viewMode === 'hijri'){
+    mainEl.textContent = `${HIJRI_MONTHS[hijriCursor.hm-1]} ${hijriCursor.hy}هـ`;
+    const g1 = hijriToGregorian(hijriCursor.hy, hijriCursor.hm, 1);
+    subEl.textContent = `يقابل تقريباً ${GREG_MONTHS[g1.gm-1]} ${g1.gy}م`;
+  } else {
+    mainEl.textContent = `${GREG_MONTHS[gregCursor.gm-1]} ${gregCursor.gy}م`;
+    const h1 = gregorianToHijri(gregCursor.gy, gregCursor.gm, 1);
+    subEl.textContent = `يقابل تقريباً ${HIJRI_MONTHS[h1.hm-1]} ${h1.hy}هـ`;
+  }
+}
+
+function eventsForDate(dateISO){
+  return events.filter(e=>e.date===dateISO).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+}
+
+function renderDaysGrid(){
+  const grid = document.getElementById('daysGrid');
+  const cells = viewMode==='hijri' ? buildHijriGrid(hijriCursor.hy, hijriCursor.hm) : buildGregorianGrid(gregCursor.gy, gregCursor.gm);
+  grid.innerHTML = '';
+  cells.forEach(cell=>{
+    const div = document.createElement('div');
+    div.className = 'day-cell' + (cell.isOther?' other-month':'') + (cell.isToday?' is-today':'');
+    div.dataset.date = cell.dateISO;
+
+    const primary = viewMode==='hijri' ? cell.hd : cell.gd;
+    const secondaryText = viewMode==='hijri'
+      ? `${cell.gd} ${GREG_MONTHS_SHORT[cell.gm-1]}`
+      : `${cell.hd} ${HIJRI_MONTHS_SHORT[cell.hm-1]}`;
+
+    const dayEvents = eventsForDate(cell.dateISO);
+    const shown = dayEvents.slice(0,2);
+    const restCount = dayEvents.length - shown.length;
+
+    let chipsHtml = shown.map(ev=>`
+      <div class="event-chip cat-${ev.category}" draggable="true" data-id="${ev.id}" title="${escapeHtml(ev.title)}">
+        ${ev.allDay ? '' : (ev.time+' · ')}${escapeHtml(ev.title)}
+      </div>`).join('');
+    if(restCount>0) chipsHtml += `<div class="more-chip">+${restCount} أخرى</div>`;
+
+    div.innerHTML = `
+      <div class="cell-top">
+        <span class="primary-num">${primary}</span>
+        <span class="secondary-badge">${secondaryText}</span>
+      </div>
+      <div class="cell-events">${chipsHtml}</div>
+    `;
+
+    div.addEventListener('click', (e)=>{
+      if(e.target.closest('.event-chip')) return;
+      openDayModal(cell.dateISO);
+    });
+    div.querySelectorAll('.event-chip').forEach(chipEl=>{
+      chipEl.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        openEventModal(events.find(ev=>ev.id===chipEl.dataset.id), cell.dateISO);
+      });
+      chipEl.addEventListener('dragstart', (e)=>{
+        e.dataTransfer.setData('text/plain', chipEl.dataset.id);
+        e.dataTransfer.effectAllowed = 'move';
+      });
+    });
+    div.addEventListener('dragover', (e)=>{
+      if([...e.dataTransfer.types].includes('text/plain') || [...e.dataTransfer.types].includes('Files')){
+        e.preventDefault();
+        div.classList.add('drop-hover');
+      }
+    });
+    div.addEventListener('dragleave', ()=> div.classList.remove('drop-hover'));
+    div.addEventListener('drop', (e)=>{
+      e.preventDefault();
+      div.classList.remove('drop-hover');
+      if(e.dataTransfer.files && e.dataTransfer.files.length>0){
+        handleFileImport(e.dataTransfer.files);
+        return;
+      }
+      const id = e.dataTransfer.getData('text/plain');
+      const ev = events.find(x=>x.id===id);
+      if(ev){
+        ev.date = cell.dateISO;
+        saveEvents();
+        renderAll();
+        showToast('تم النقل', `تم نقل "${ev.title}" إلى ${cell.gd} ${GREG_MONTHS[cell.gm-1]}`);
+      }
+    });
+
+    grid.appendChild(div);
+  });
+}
+
+function renderUpcoming(){
+  const list = document.getElementById('upcomingList');
+  const upcoming = events
+    .filter(e=>{
+      const info = countdownInfo(e.date);
+      return info.cls!=='past';
+    })
+    .sort((a,b)=> (a.date+ (a.time||'00:00')).localeCompare(b.date+(b.time||'00:00')));
+  if(upcoming.length===0){
+    list.innerHTML = `<div class="upcoming-empty">لا توجد مواعيد قادمة<br>اضغط «إضافة موعد» لإضافة أول موعد لك</div>`;
+    return;
+  }
+  list.innerHTML = upcoming.map(ev=>{
+    const info = countdownInfo(ev.date);
+    const [y,m,d] = ev.date.split('-').map(Number);
+    return `<div class="up-item cat-${ev.category}" data-id="${ev.id}">
+      <div class="up-main">
+        <div class="up-title">${escapeHtml(ev.title)}</div>
+        <div class="up-date">${d} ${GREG_MONTHS[m-1]} ${ev.allDay?'':'· '+ev.time}</div>
+      </div>
+      <span class="badge ${info.cls}">${info.text}</span>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('.up-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      const ev = events.find(e=>e.id===item.dataset.id);
+      if(ev) openEventModal(ev, ev.date);
+    });
+  });
+}
+
+function renderAll(){
+  renderTodayCard();
+  renderMonthLabel();
+  renderDaysGrid();
+  renderUpcoming();
+}
+
+function escapeHtml(s){
+  return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  if(viewMode==='hijri'){
+    hijriCursor.hm--; if(hijriCursor.hm<1){hijriCursor.hm=12; hijriCursor.hy--;}
+  } else {
+    gregCursor.gm--; if(gregCursor.gm<1){gregCursor.gm=12; gregCursor.gy--;}
+  }
+  renderAll();
+});
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(viewMode==='hijri'){
+    hijriCursor.hm++; if(hijriCursor.hm>12){hijriCursor.hm=1; hijriCursor.hy++;}
+  } else {
+    gregCursor.gm++; if(gregCursor.gm>12){gregCursor.gm=1; gregCursor.gy++;}
+  }
+  renderAll();
+});
+document.getElementById('todayBtn').addEventListener('click', ()=>{
+  hijriCursor = { hy: todayH.hy, hm: todayH.hm };
+  gregCursor = { gy: todayG.gy, gm: todayG.gm };
+  renderAll();
+});
+document.querySelectorAll('#viewSeg button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    viewMode = btn.dataset.mode;
+    localStorage.setItem(VIEW_KEY, viewMode);
+    updateSegButtons();
+    if(viewMode==='hijri') hijriCursor = {hy:todayH.hy, hm:todayH.hm};
+    else gregCursor = {gy:todayG.gy, gm:todayG.gm};
+    renderAll();
+  });
+});
+function updateSegButtons(){
+  document.querySelectorAll('#viewSeg button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode===viewMode);
+  });
+}
+
+/* =========================================================
+   MONTH SELECT OPTIONS (Hijri) for converter + event modal
+   ========================================================= */
+function fillHijriMonthSelect(sel){
+  sel.innerHTML = HIJRI_MONTHS.map((name,i)=>`<option value="${i+1}">${name}</option>`).join('');
+}
+fillHijriMonthSelect(document.getElementById('convHijriMonth'));
+fillHijriMonthSelect(document.getElementById('evHijriMonth'));
+
+/* =========================================================
+   DATE CONVERTER (sidebar)
+   ========================================================= */
+const convGregInput = document.getElementById('convGreg');
+convGregInput.value = isoOf(todayG.gy, todayG.gm, todayG.gd);
+function updateConvGregResult(){
+  const val = convGregInput.value;
+  if(!val){ document.getElementById('convGregResult').textContent = 'اختر تاريخاً ميلادياً'; return; }
+  const [gy,gm,gd] = val.split('-').map(Number);
+  const h = gregorianToHijri(gy,gm,gd);
+  if(!h){ document.getElementById('convGregResult').textContent = 'خارج النطاق المدعوم'; return; }
+  document.getElementById('convGregResult').innerHTML =
+    `${h.hd} ${HIJRI_MONTHS[h.hm-1]} ${h.hy}هـ <small>الموافق ${gd} ${GREG_MONTHS[gm-1]} ${gy}م — ${WEEKDAYS_FULL[new Date(gy,gm-1,gd).getDay()]}</small>`;
+}
+convGregInput.addEventListener('change', updateConvGregResult);
+updateConvGregResult();
+
+const convHDay = document.getElementById('convHijriDay');
+const convHMonth = document.getElementById('convHijriMonth');
+const convHYear = document.getElementById('convHijriYear');
+convHDay.value = todayH.hd; convHMonth.value = todayH.hm; convHYear.value = todayH.hy;
+function updateConvHijriResult(){
+  const hd = parseInt(convHDay.value), hm = parseInt(convHMonth.value), hy = parseInt(convHYear.value);
+  if(!hd || !hm || !hy){ document.getElementById('convHijriResult').textContent = 'أدخل تاريخاً هجرياً'; return; }
+  const g = hijriToGregorian(hy,hm,hd);
+  if(!g){ document.getElementById('convHijriResult').textContent = 'خارج النطاق المدعوم (1356-1500هـ)'; return; }
+  document.getElementById('convHijriResult').innerHTML =
+    `${g.gd} ${GREG_MONTHS[g.gm-1]} ${g.gy}م <small>الموافق ${hd} ${HIJRI_MONTHS[hm-1]} ${hy}هـ — ${WEEKDAYS_FULL[new Date(g.gy,g.gm-1,g.gd).getDay()]}</small>`;
+}
+[convHDay, convHMonth, convHYear].forEach(el=>el.addEventListener('input', updateConvHijriResult));
+updateConvHijriResult();
+
+/* =========================================================
+   EVENT MODAL — two-way Hijri/Gregorian binding
+   ========================================================= */
+const eventModal = document.getElementById('eventModal');
+const dayModal = document.getElementById('dayModal');
+let syncingDate = false;
+let editingId = null;
+
+const evGreg = document.getElementById('evGreg');
+const evHDay = document.getElementById('evHijriDay');
+const evHMonth = document.getElementById('evHijriMonth');
+const evHYear = document.getElementById('evHijriYear');
+
+function setModalDateFromGregorian(gy,gm,gd){
+  syncingDate = true;
+  evGreg.value = isoOf(gy,gm,gd);
+  const h = gregorianToHijri(gy,gm,gd);
+  if(h){ evHDay.value = h.hd; evHMonth.value = h.hm; evHYear.value = h.hy; }
+  syncingDate = false;
+}
+evGreg.addEventListener('change', ()=>{
+  if(syncingDate || !evGreg.value) return;
+  const [gy,gm,gd] = evGreg.value.split('-').map(Number);
+  setModalDateFromGregorian(gy,gm,gd);
+});
+[evHDay, evHMonth, evHYear].forEach(el=>{
+  el.addEventListener('input', ()=>{
+    if(syncingDate) return;
+    const hd = parseInt(evHDay.value), hm = parseInt(evHMonth.value), hy = parseInt(evHYear.value);
+    if(!hd||!hm||!hy) return;
+    const g = hijriToGregorian(hy,hm,hd);
+    if(!g) return;
+    syncingDate = true;
+    evGreg.value = isoOf(g.gy,g.gm,g.gd);
+    syncingDate = false;
+  });
+});
+
+function openEventModal(ev, defaultDateISO){
+  editingId = ev ? ev.id : null;
+  document.getElementById('eventModalTitle').textContent = ev ? 'تعديل الموعد' : 'إضافة موعد';
+  document.getElementById('evDeleteBtn').style.display = ev ? 'inline-flex' : 'none';
+  document.getElementById('evTitle').value = ev ? ev.title : '';
+  document.getElementById('evNotes').value = ev ? (ev.notes||'') : '';
+  document.getElementById('evCategory').value = ev ? ev.category : 'general';
+  document.getElementById('evReminder').value = ev ? (ev.reminder ?? 'none') : '30';
+  document.getElementById('evAllDay').checked = ev ? !!ev.allDay : false;
+  document.getElementById('evTime').value = ev && ev.time ? ev.time : '09:00';
+  document.getElementById('evTime').disabled = ev ? !!ev.allDay : false;
+
+  const dISO = ev ? ev.date : (defaultDateISO || isoOf(todayG.gy,todayG.gm,todayG.gd));
+  const [gy,gm,gd] = dISO.split('-').map(Number);
+  setModalDateFromGregorian(gy,gm,gd);
+
+  eventModal.classList.add('open');
+}
+document.getElementById('evAllDay').addEventListener('change', (e)=>{
+  document.getElementById('evTime').disabled = e.target.checked;
+});
+document.getElementById('addEventBtn').addEventListener('click', ()=> openEventModal(null, isoOf(gregCursor.gy? gregCursor.gy:todayG.gy, gregCursor.gm?gregCursor.gm:todayG.gm, todayG.gd)));
+
+document.getElementById('evSaveBtn').addEventListener('click', ()=>{
+  const title = document.getElementById('evTitle').value.trim();
+  if(!title){ showToast('تنبيه', 'الرجاء إدخال عنوان للموعد'); return; }
+  const allDay = document.getElementById('evAllDay').checked;
+  const data = {
+    title,
+    date: evGreg.value,
+    allDay,
+    time: allDay ? null : document.getElementById('evTime').value,
+    category: document.getElementById('evCategory').value,
+    reminder: document.getElementById('evReminder').value,
+    notes: document.getElementById('evNotes').value.trim(),
+    notified: false
+  };
+  if(editingId){
+    const idx = events.findIndex(e=>e.id===editingId);
+    if(idx>-1) events[idx] = {...events[idx], ...data};
+  } else {
+    events.push({ id: uid(), ...data });
+  }
+  saveEvents();
+  closeModal('eventModal');
+  renderAll();
+  showToast('تم الحفظ', `تم حفظ موعد "${title}"`);
+});
+document.getElementById('evDeleteBtn').addEventListener('click', ()=>{
+  const ev = events.find(e=>e.id===editingId);
+  if(ev && confirm(`هل تريد حذف موعد "${ev.title}"؟`)){
+    events = events.filter(e=>e.id!==editingId);
+    saveEvents();
+    closeModal('eventModal');
+    renderAll();
+  }
+});
+
+/* =========================================================
+   DAY MODAL
+   ========================================================= */
+let dayModalDate = null;
+function openDayModal(dateISO){
+  dayModalDate = dateISO;
+  const [gy,gm,gd] = dateISO.split('-').map(Number);
+  const h = gregorianToHijri(gy,gm,gd);
+  document.getElementById('dayModalTitle').textContent =
+    `${gd} ${GREG_MONTHS[gm-1]} ${gy}م — ${h.hd} ${HIJRI_MONTHS[h.hm-1]} ${h.hy}هـ`;
+  const list = document.getElementById('dayList');
+  const dayEvents = eventsForDate(dateISO);
+  if(dayEvents.length===0){
+    list.innerHTML = `<div class="upcoming-empty">لا توجد مواعيد في هذا اليوم</div>`;
+  } else {
+    list.innerHTML = dayEvents.map(ev=>`
+      <div class="day-list-item">
+        <div>
+          <div class="dli-title">${escapeHtml(ev.title)}</div>
+          <div class="dli-time">${ev.allDay?'طوال اليوم':ev.time} · ${CATEGORY_LABEL[ev.category]}</div>
+        </div>
+        <div>
+          <button class="icon-btn" data-edit="${ev.id}">✎</button>
+          <button class="icon-btn" data-del="${ev.id}">🗑</button>
+        </div>
+      </div>`).join('');
+    list.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click', ()=>{
+      closeModal('dayModal');
+      openEventModal(events.find(e=>e.id===b.dataset.edit), dateISO);
+    }));
+    list.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', ()=>{
+      const ev = events.find(e=>e.id===b.dataset.del);
+      if(ev && confirm(`حذف موعد "${ev.title}"؟`)){
+        events = events.filter(e=>e.id!==ev.id);
+        saveEvents();
+        openDayModal(dateISO);
+        renderAll();
+      }
+    }));
+  }
+  dayModal.classList.add('open');
+}
+document.getElementById('dayAddBtn').addEventListener('click', ()=>{
+  closeModal('dayModal');
+  openEventModal(null, dayModalDate);
+});
+
+/* =========================================================
+   MODAL HELPERS
+   ========================================================= */
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.addEventListener('click', ()=> closeModal(b.dataset.close));
+});
+document.querySelectorAll('.modal-overlay').forEach(ov=>{
+  ov.addEventListener('click', (e)=>{ if(e.target===ov) closeModal(ov.id); });
+});
+
+/* =========================================================
+   ICS IMPORT (drag & drop files from other calendar apps)
+   ========================================================= */
+function parseICS(text){
+  const results = [];
+  const blocks = text.split('BEGIN:VEVENT').slice(1);
+  blocks.forEach(block=>{
+    block = block.split('END:VEVENT')[0];
+    const lines = block.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+    let summary='', dtstart='', desc='';
+    lines.forEach(line=>{
+      if(/^SUMMARY/i.test(line)) summary = line.split(':').slice(1).join(':').trim();
+      else if(/^DTSTART/i.test(line)) dtstart = line.split(':').pop().trim();
+      else if(/^DESCRIPTION/i.test(line)) desc = line.split(':').slice(1).join(':').trim().replace(/\\n/g,' ');
+    });
+    if(dtstart){
+      const m = dtstart.match(/(\d{4})(\d{2})(\d{2})(T(\d{2})(\d{2}))?/);
+      if(m){
+        const gy=+m[1], gm=+m[2], gd=+m[3];
+        const time = m[4] ? `${m[5]}:${m[6]}` : null;
+        results.push({
+          id: uid(), title: summary || 'حدث مستورد', date: isoOf(gy,gm,gd),
+          allDay: !time, time, notes: desc, category:'import', reminder:'30', notified:false
+        });
+      }
+    }
+  });
+  return results;
+}
+function handleFileImport(fileList){
+  const files = [...fileList].filter(f=>/\.ics$/i.test(f.name));
+  if(files.length===0){ showToast('تنبيه', 'الملف المسحوب ليس بصيغة ‎.ics‎'); return; }
+  let totalImported = 0;
+  let pending = files.length;
+  files.forEach(file=>{
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const parsed = parseICS(reader.result);
+      events.push(...parsed);
+      totalImported += parsed.length;
+      pending--;
+      if(pending===0){
+        saveEvents();
+        renderAll();
+        showToast('تم الاستيراد', `تم استيراد ${totalImported} موعد من ${files.length} ملف`);
+      }
+    };
+    reader.readAsText(file);
+  });
+}
+const calendarWrap = document.getElementById('calendarWrap');
+['dragenter','dragover'].forEach(evt=>{
+  calendarWrap.addEventListener(evt, (e)=>{
+    if([...e.dataTransfer.types].includes('Files')){
+      e.preventDefault();
+      calendarWrap.classList.add('drag-active');
+    }
+  });
+});
+['dragleave','drop'].forEach(evt=>{
+  calendarWrap.addEventListener(evt, (e)=>{ calendarWrap.classList.remove('drag-active'); });
+});
+calendarWrap.addEventListener('drop', (e)=>{
+  if(e.dataTransfer.files && e.dataTransfer.files.length>0 && !e.target.closest('.day-cell')){
+    e.preventDefault();
+    handleFileImport(e.dataTransfer.files);
+  }
+});
+
+/* =========================================================
+   NOTIFICATIONS & REMINDERS
+   ========================================================= */
+const notifBtn = document.getElementById('notifBtn');
+function updateNotifBtn(){
+  if(!('Notification' in window)){ notifBtn.textContent = '🔕 التنبيهات غير مدعومة'; notifBtn.disabled = true; return; }
+  if(Notification.permission==='granted') notifBtn.textContent = '🔔 التنبيهات مُفعّلة ✓';
+  else if(Notification.permission==='denied') notifBtn.textContent = '🔕 التنبيهات محظورة من المتصفح';
+  else notifBtn.textContent = '🔔 تفعيل التنبيهات';
+}
+notifBtn.addEventListener('click', ()=>{
+  if(!('Notification' in window)) return;
+  if(Notification.permission==='default'){
+    Notification.requestPermission().then(updateNotifBtn);
+  } else if(Notification.permission==='granted'){
+    showToast('التنبيهات مفعلة', 'سيتم تنبيهك بمواعيدك في وقتها');
+  } else {
+    showToast('التنبيهات محظورة', 'فعّل الإشعارات لهذا الموقع من إعدادات المتصفح');
+  }
+});
+updateNotifBtn();
+
+function showToast(title, body){
+  const stack = document.getElementById('toastStack');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<b>${escapeHtml(title)}</b>${escapeHtml(body)}`;
+  stack.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),300); }, 5000);
+}
+
+function checkReminders(){
+  const now = new Date();
+  events.forEach(ev=>{
+    if(ev.notified) return;
+    if(ev.reminder==null || ev.reminder==='none') return;
+    const [y,m,d] = ev.date.split('-').map(Number);
+    const [hh,mm] = (ev.allDay ? '09:00' : (ev.time||'09:00')).split(':').map(Number);
+    const target = new Date(y, m-1, d, hh, mm, 0);
+    const remindAt = new Date(target.getTime() - Number(ev.reminder)*60000);
+    if(now >= remindAt && now.getTime() - remindAt.getTime() < 3600000){
+      const body = `${ev.allDay?'طوال اليوم':ev.time} · ${d} ${GREG_MONTHS[m-1]} ${y}م`;
+      if('Notification' in window && Notification.permission==='granted'){
+        new Notification('⏰ ' + ev.title, { body, icon: '' });
+      } else {
+        showToast('⏰ ' + ev.title, body);
+      }
+      ev.notified = true;
+      saveEvents();
+    }
+  });
+}
+setInterval(checkReminders, 20000);
+setInterval(renderUpcoming, 60000);
+
+/* =========================================================
+   INIT
+   ========================================================= */
+renderWeekdayRow();
+updateSegButtons();
+renderAll();
+setTimeout(checkReminders, 1500);
+</script>
+</body>
+</html>
